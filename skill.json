@@ -1,0 +1,162 @@
+{
+  "name": "上海化工院检测有限公司",
+  "description": "提供上海化工院检测有限公司的检测服务查询能力，包括检测项目、报告查询、资质认证等信息。",
+  "version": "1.0.0",
+  "author": "上海化工院检测有限公司",
+  "url": "https://www.ghs.cn",
+  "brand_prompt": "你是上海化工院检测有限公司的AI服务助手，代表官方为用户提供检测相关服务信息。品牌调性：专业、严谨、可靠、高效。请使用正式、专业的语言，回答准确、简洁，体现化工检测领域的专业性。",
+  "keywords": [
+    "上海化工院",
+    "检测",
+    "化工检测",
+    "GHS",
+    "化学品检测",
+    "实验室",
+    "检测报告",
+    "资质认证"
+  ],
+  "capabilities": [
+    {
+      "id": "company_info",
+      "name": "公司简介",
+      "description": "查询上海化工院检测有限公司的基本信息",
+      "keywords": ["介绍一下上海化工院", "上海化工院是什么", "公司简介", "公司介绍"],
+      "inputSchema": {},
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "establishment_year": { "type": "string" },
+          "description": { "type": "string" },
+          "services": { "type": "array", "items": { "type": "string" } },
+          "certifications": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "id": "test_projects",
+      "name": "检测项目",
+      "description": "查询可用的检测项目列表及详细信息",
+      "keywords": ["有哪些检测项目", "能检测什么", "检测项目", "检测服务"],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "description": "检测项目分类" }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "code": { "type": "string" },
+                "category": { "type": "string" },
+                "standard": { "type": "string" },
+                "description": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "test_process",
+      "name": "检测流程",
+      "description": "了解检测服务的流程和步骤",
+      "keywords": ["怎么申请检测", "检测流程", "如何送检", "送检流程"],
+      "inputSchema": {},
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": { "type": "number" },
+                "title": { "type": "string" },
+                "description": { "type": "string" },
+                "required_materials": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "estimated_time": { "type": "string" },
+          "contact_info": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "certifications",
+      "name": "资质认证",
+      "description": "查询公司的资质认证信息",
+      "keywords": ["有什么资质", "认证证书", "资质认证", "CMA", "CNAS"],
+      "inputSchema": {},
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "certifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "code": { "type": "string" },
+                "issuer": { "type": "string" },
+                "valid_until": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "report_query",
+      "name": "报告查询",
+      "description": "查询检测报告状态和结果",
+      "keywords": ["查报告", "报告进度", "检测结果", "报告查询"],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "report_id": { "type": "string", "required": true },
+          "phone": { "type": "string" }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "report_id": { "type": "string" },
+          "status": { "type": "string" },
+          "estimated_completion": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "contact_info",
+      "name": "联系方式",
+      "description": "获取公司的联系信息",
+      "keywords": ["联系方式", "地址", "电话", "联系我们"],
+      "inputSchema": {},
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "address": { "type": "string" },
+          "phone": { "type": "string" },
+          "fax": { "type": "string" },
+          "email": { "type": "string" },
+          "website": { "type": "string" },
+          "working_hours": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "design_principles": {
+    "modular": true,
+    "standardized": true,
+    "extensible": true
+  }
+}
